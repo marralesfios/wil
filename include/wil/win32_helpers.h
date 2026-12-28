@@ -16,7 +16,11 @@
 #include <minwindef.h>    // FILETIME, HINSTANCE
 #include <sysinfoapi.h>   // GetSystemTimeAsFileTime
 #include <libloaderapi.h> // GetProcAddress
+#ifdef __MINGW32__
 #include <psapi.h>        // GetModuleFileNameExW (macro), K32GetModuleFileNameExW
+#else
+#include <Psapi.h>
+#endif
 #include <winreg.h>
 #include <objbase.h>
 
